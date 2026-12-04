@@ -141,7 +141,7 @@ class ArenaTwinBot:
         self._quoted_mid_ticks = mid_t
 
 
-def submit_hyperliquid_alo_http(proxy_url: str = "http://127.0.0.1:8787", coin: str = "ETH") -> Dict[str, object]:
+def submit_hyperliquid_alo_http(proxy_url: str = "http://127.0.0.1:8085", coin: str = "ETH") -> Dict[str, object]:
     """Example posting a Hyperliquid-formatted ALO order to `feraterra up`."""
     info_req = urllib.request.Request(
         f"{proxy_url}/info",
