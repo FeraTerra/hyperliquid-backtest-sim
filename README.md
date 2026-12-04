@@ -39,10 +39,10 @@ Included deterministic L2 + trade-sweep `.trace.jsonl` tapes:
 Test any existing Python, Rust, or TypeScript Hyperliquid bot against **live** Hyperliquid L2 + trade streams without risking mainnet or fighting broken testnet liquidity:
 
 ```bash
-feraterra up --venue hyperliquid --symbol ETH
+feraterra up --venue hyperliquid --symbols ETH-PERP
 ```
 
-Point your bot's base URL to `http://127.0.0.1:8787` (`/info` and `/exchange` with `{"limit": {"tif": "Alo"}}` support) and open `http://127.0.0.1:8789` for live FIFO vs. Naive PnL markout curves.
+Point your bot's base URL to `http://127.0.0.1:8085` (`/info` and `/exchange` with `{"limit": {"tif": "Alo"}}` support) and open `http://127.0.0.1:8090` for live FIFO vs. Naive PnL markout curves.
 
 ## Record Live Hyperliquid Books from Your Own IP
 
