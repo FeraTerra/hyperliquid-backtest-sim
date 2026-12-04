@@ -3,6 +3,7 @@
 [![Hyperliquid L3 FIFO Backtest CI](https://github.com/FeraTerra/hyperliquid-backtest-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/FeraTerra/hyperliquid-backtest-sim/actions/workflows/ci.yml)
 [![PyPI - feraterra](https://img.shields.io/pypi/v/feraterra.svg)](https://pypi.org/project/feraterra/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeraTerra/hyperliquid-backtest-sim/blob/main/hyperliquid_fifo_backtest.ipynb)
 
 Reproducible Python starter for **Hyperliquid perpetuals backtesting** and **local Shadow-CLOB execution simulation** powered by [`feraterra`](https://pypi.org/project/feraterra/) ([feraterra.app](https://feraterra.app)).
 
