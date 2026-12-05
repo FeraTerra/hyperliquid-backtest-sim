@@ -45,9 +45,13 @@ feraterra up --venue hyperliquid --symbols ETH-PERP
 
 Point your bot's base URL to `http://127.0.0.1:8085` (`/info` and `/exchange` with `{"limit": {"tif": "Alo"}}` support) and open `http://127.0.0.1:8090` for live FIFO vs. Naive PnL markout curves.
 
-## Record Live Hyperliquid Books from Your Own IP
+## Import Historical Tardis / S3 `hyperliquid-archive` Tapes or Record Live Books
 
 ```bash
+# Import Tardis.dev book_snapshot_25 + trades (.csv.gz) or decompressed s3://hyperliquid-archive/.../l2Book/<COIN>
+feraterra import --input tardis_sol_book25.csv.gz --trades tardis_sol_trades.csv.gz --out traces/sol_hist.trace.jsonl
+
+# Or record live Hyperliquid L2 + prints directly from your IP
 feraterra record --venue hyperliquid --symbol SOL --duration-sec 300 --out traces/sol_live.trace.jsonl
 feraterra replay --trace traces/sol_live.trace.jsonl --bot bots/hyperliquid_alo_mm.py --cancel-latency-ms 100 --html-out sol_report.html
 ```
