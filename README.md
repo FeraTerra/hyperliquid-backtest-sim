@@ -79,7 +79,7 @@ feraterra fetch --symbol BTC --minutes 60 --out btc_1h.trace.jsonl
 feraterra optimize --trace btc_1h.trace.jsonl --spreads 1,2,4,8 --cancel-latency-ms 140
 
 # 4. Run a local 127.0.0.1:8087 live order-book circuit breaker (QUOTE | WIDEN | PAUSE)
-feraterra guard --venue hyperliquid --symbols BTC,ETH --port 8087
+feraterra guard --venue hyperliquid --symbols BTC --port 8087
 ```
 
 Need 2,000-fill wallet audits, 24h candle fetches, 36-combo parameter sweeps, and 7-day continuous `guard` without a monthly subscription? Grab the **$19 one-time 7-Day Pro Pass** (zero auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
