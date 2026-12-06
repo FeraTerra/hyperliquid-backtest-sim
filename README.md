@@ -61,3 +61,25 @@ feraterra replay --trace traces/sol_live.trace.jsonl --bot bots/hyperliquid_alo_
 - [How to Backtest Hyperliquid Perpetual Bots Against L3 Queue Priority & Funding Squeezes](https://feraterra.app/guides/hyperliquid-backtest-simulator)
 - [Why Mid-Price Backtests Lie: L3 FIFO Queue Position & Markout Math](https://feraterra.app/guides/orderbook-queue-position-backtesting)
 - [Fera Terra Benchmarks & CI Gates](https://github.com/FeraTerra/feraterra-benchmarks)
+
+---
+
+## Audit Any Live `0x` Hyperliquid Wallet, Fetch Candles & Guard Live Books (`v1.0.3+`)
+
+Check real fee drag and 60-second post-fill adverse selection on any public `0x` address in your browser at **[https://feraterra.app/audit](https://feraterra.app/audit)**, or run locally (zero keys required):
+
+```bash
+# 1. Audit real recent Hyperliquid fills + 1m post-fill markouts for any 0x address
+feraterra audit 0xYourWalletAddress
+
+# 2. Fetch real recent 1m candles + live L2 depth directly (no Tardis subscription needed)
+feraterra fetch --symbol BTC --minutes 60 --out btc_1h.trace.jsonl
+
+# 3. Sweep maker half-spreads in C++23 FIFO simulation and rank by net PnL
+feraterra optimize --trace btc_1h.trace.jsonl --spreads 1,2,4,8 --cancel-latency-ms 140
+
+# 4. Run a local 127.0.0.1:8087 live order-book circuit breaker (QUOTE | WIDEN | PAUSE)
+feraterra guard --venue hyperliquid --symbols BTC,ETH --port 8087
+```
+
+Need 2,000-fill wallet audits, 24h candle fetches, 36-combo parameter sweeps, and 7-day continuous `guard` without a monthly subscription? Grab the **$19 one-time 7-Day Pro Pass** (zero auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
