@@ -13,6 +13,10 @@ BTC_TRACE = ROOT / "traces" / "hyperliquid_btc_flash_crash.trace.jsonl"
 BOT_PATH = ROOT / "bots" / "hyperliquid_alo_mm.py"
 
 
+def _fmt_usd(val: float) -> str:
+    return f"-${abs(val):.2f}" if val < 0.0 else f"+${val:.2f}"
+
+
 def run_case(label: str, trace_path: pathlib.Path, order_ms: int, cancel_ms: int, slug: str) -> dict:
     json_out = ROOT / f"hl_{slug}_report.json"
     html_out = ROOT / f"hl_{slug}_report.html"
@@ -57,9 +61,9 @@ def main() -> None:
         fills = f"{r['real_fifo_fills']}/{r['naive_paper_fills']}"
         print(
             f"{r['_label']:<40} | "
-            f"${r['naive_paper_net_pnl_usd']:>9.2f} | "
-            f"${r['real_fifo_net_pnl_usd']:>10.2f} | "
-            f"${r['backtest_illusion_gap_usd']:>11.2f} | "
+            f"{_fmt_usd(r['naive_paper_net_pnl_usd']):>10} | "
+            f"{_fmt_usd(r['real_fifo_net_pnl_usd']):>11} | "
+            f"{_fmt_usd(r['backtest_illusion_gap_usd']):>12} | "
             f"{fills:>18} | "
             f"{r['cancel_lag_snipes']:>13}"
         )
