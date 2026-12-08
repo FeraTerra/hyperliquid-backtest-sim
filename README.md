@@ -64,22 +64,23 @@ feraterra replay --trace traces/sol_live.trace.jsonl --bot bots/hyperliquid_alo_
 
 ---
 
-## Audit Any Live `0x` Hyperliquid Wallet, Fetch Candles & Guard Live Books (`v1.0.3+`)
+## Closed-Loop `0x` Wallet Auto-Tuner & Two-Book Spot–Perp Basis Simulator (`v1.1.1+`)
 
-Check real fee drag and 60-second post-fill adverse selection on any public `0x` address in your browser at **[https://feraterra.app/audit](https://feraterra.app/audit)**, or run locally (zero keys required):
+Audit real fee drag, 60-second adverse selection, and empirical counterfactuals on any public `0x` address at **[https://feraterra.app/audit](https://feraterra.app/audit)**, or simulate synchronized Spot–Perp basis legging risk at **[https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)**:
 
 ```bash
-# 1. Audit real recent Hyperliquid fills + 1m post-fill markouts for any 0x address
-feraterra audit 0xYourWalletAddress
+# 1. Audit real Hyperliquid fills + empirical taker->maker fee delta & breakeven half-spread bps
+feraterra audit 0xYourWalletAddress --venue hyperliquid
 
-# 2. Fetch real recent 1m candles + live L2 depth directly (no Tardis subscription needed)
-feraterra fetch --symbol BTC --minutes 60 --out btc_1h.trace.jsonl
+# 2. Closed-loop C++23 Auto-Tuner: audit 0x wallet -> pull #1 bleeding perp tape -> sweep half-spreads
+feraterra tune 0xYourWalletAddress --venue hyperliquid
 
-# 3. Sweep maker half-spreads in C++23 FIFO simulation and rank by net PnL
-feraterra optimize --trace btc_1h.trace.jsonl --spreads 1,2,4,8 --cancel-latency-ms 140
+# 3. Simulate two-book Spot + Perp basis carry & funding accrual (or add --live --symbol ETH)
+python run_basis_carry_benchmark.py
+feraterra arb-sim --scenario hyperliquid_basis_carry --live --symbol ETH
 
 # 4. Run a local 127.0.0.1:8087 live order-book circuit breaker (QUOTE | WIDEN | PAUSE)
 feraterra guard --venue hyperliquid --symbols BTC --port 8087
 ```
 
-Need 2,000-fill wallet audits, 24h candle fetches, 36-combo parameter sweeps, and 7-day continuous `guard` without a monthly subscription? Grab the **$19 one-time 7-Day Pro Pass** (zero auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
+Need 2,000-fill wallet audits, 24h candle sweeps, two-book `hyperliquid_basis_carry` CLI runs, and 7-day continuous `guard` without a monthly subscription? Grab the **$19 one-time 7-Day Pro Pass** (zero auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.

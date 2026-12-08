@@ -30,10 +30,11 @@ jobs:
           python -m pip install --upgrade pip -r requirements.txt
           feraterra doctor
 
-      - name: Replay Hyperliquid Perp Tapes & CI Gate
+      - name: Replay Hyperliquid Perp Tapes, Two-Book Basis Benchmark & CI Gate
         shell: bash
         run: |
           python run_hl_backtest.py
+          python run_basis_carry_benchmark.py
           feraterra ci-gate \
             --pack whipsaw_funding_squeeze \
             --bot bots/hyperliquid_alo_mm.py \
