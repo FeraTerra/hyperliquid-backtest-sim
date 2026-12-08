@@ -64,11 +64,14 @@ feraterra replay --trace traces/sol_live.trace.jsonl --bot bots/hyperliquid_alo_
 
 ---
 
-## Closed-Loop `0x` Wallet Auto-Tuner & Two-Book Spot–Perp Basis Simulator (`v1.1.1+`)
+## Live `l2Book` Funding Carry Scanner, `0x` Auto-Tuner & Two-Book Spot–Perp Simulator (`v1.2.0+`)
 
-Audit real fee drag, 60-second adverse selection, and empirical counterfactuals on any public `0x` address at **[https://feraterra.app/audit](https://feraterra.app/audit)**, or simulate synchronized Spot–Perp basis legging risk at **[https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)**:
+Walk live Hyperliquid perpetual `l2Book` ladders to compute net 7-day funding carry after round-trip book impact at **[https://feraterra.app/tools/live-market-scanner](https://feraterra.app/tools/live-market-scanner)**, audit real fee drag & 60-second adverse selection on any public `0x` address at **[https://feraterra.app/audit](https://feraterra.app/audit)**, or simulate synchronized Spot–Perp basis legging risk at **[https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)**:
 
 ```bash
+# 0. Scan live Hyperliquid perps with exact L2 book-walk impact & net 7-day cash-and-carry ranking
+feraterra scan --venue hyperliquid --direction positive --clip-usd 5000
+
 # 1. Audit real Hyperliquid fills + empirical taker->maker fee delta & breakeven half-spread bps
 feraterra audit 0xYourWalletAddress --venue hyperliquid
 
