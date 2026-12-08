@@ -86,4 +86,4 @@ feraterra arb-sim --scenario hyperliquid_basis_carry --live --symbol ETH
 feraterra guard --venue hyperliquid --symbols BTC --port 8087
 ```
 
-Need 2,000-fill wallet audits, 24h candle sweeps, two-book `hyperliquid_basis_carry` CLI runs, and 7-day continuous `guard` without a monthly subscription? Grab the **$19 one-time 7-Day Pro Pass** (zero auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
+Need C++23 wallet auto-tuning (`feraterra tune`), full 170+ market L2 radar (`feraterra scan --top 100 --watch`), 2,000-fill wallet audits, two-book `hyperliquid_basis_carry` CLI runs, and 7-day continuous `guard` without a monthly subscription? Grab the **$9 one-time 7-Day Pro Pass** (zero auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
